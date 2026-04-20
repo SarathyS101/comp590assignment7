@@ -1,11 +1,4 @@
 fn main() {
-    // Spawn a thread with a larger stack to handle deep recursion
-    let builder = std::thread::Builder::new().stack_size(256 * 1024 * 1024);
-    let handler = builder.spawn(run).unwrap();
-    handler.join().unwrap();
-}
-
-fn run() {
     // Known-answer checks — these will panic if your functions are wrong
     assert_eq!(collatz_length(1), 1, "length of 1 should be 1");
     assert_eq!(collatz_length(6), 9, "length of 6 should be 9");
@@ -19,11 +12,15 @@ fn run() {
 }
 
 fn collatz_length(n: u64) -> u64 {
+    collatz_length_helper(n, 1)
+}
+
+fn collatz_length_helper(n: u64, acc: u64) -> u64 {
     match n {
-        1 => 1,
+        1 => acc,
         _ => match n % 2 {
-            0 => 1 + collatz_length(n / 2),
-            _ => 1 + collatz_length(3 * n + 1),
+            0 => collatz_length_helper(n / 2, acc + 1),
+            _ => collatz_length_helper(3 * n + 1, acc + 1),
         },
     }
 }
