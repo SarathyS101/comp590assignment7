@@ -1,7 +1,7 @@
 # COMP 590 Assignment 7 — Collatz Sequence
  - Sarathy Selvam (PID: 730770538)
- - Lakshin Ganesha
- - Sushant Potu
+ - Lakshin Ganesha (PID: 730757493)
+ - Sushant Potu (PID: 730768373)
 ## Discussion Question
 
 **"Your collatz_length function calls itself potentially hundreds of times for a single input. What happens to the call stack each time it recurses? Is there a risk here that would not exist if you had used a loop instead? Does Rust do anything to help with this?"**
